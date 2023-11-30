@@ -8,5 +8,10 @@ export function createCourse(request: Request, response: Response) {
     duration: 10,
   });
 
+  CreateCourseService.execute({
+    educator: "Guga",
+    name: "ReactJS",
+  });
+
   return response.send();
 }

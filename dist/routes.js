@@ -11,6 +11,10 @@ function createCourse(request, response) {
         name: "NodeJS",
         duration: 10,
     });
+    CreateCourseService_1.default.execute({
+        educator: "Guga",
+        name: "ReactJS",
+    });
     return response.send();
 }
 exports.createCourse = createCourse;
