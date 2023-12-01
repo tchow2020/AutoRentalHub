@@ -2,3 +2,4 @@
 # npx tsc: faz um espelho do arquivo principal por ex "server.ts para server.js"
 # npx tsc --init: Comando para Inicializar o TS
 # node dist/server.js: para rodar a aplicação do item "outDir" dentro do tsconfig.json
+# npm install ts-node-dev -D: Lib para executar na aplicação para converter os código TS em JS
