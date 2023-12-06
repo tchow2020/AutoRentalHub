@@ -1,5 +1,2 @@
 # npm install --save-dev typescript : Comando para instalar o TS
-# npx tsc --init: Comando para Inicializar o TS
-# npx tsc: faz um espelho do arquivo principal por ex "server.ts para server.js"
-# node dist/server.js: para rodar a aplicação do item "outDir" dentro do tsconfig.json
 # npm install ts-node-dev -D: Lib para executar na aplicação para converter os código TS em JS

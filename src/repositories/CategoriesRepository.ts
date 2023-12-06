@@ -24,6 +24,15 @@ class CategoriesRepository {
 
     this.categories.push(category);
   }
+
+  list(): Category[] {
+    return this.categories;
+  }
+
+  getNameOfFirstCategory(): string | undefined {
+    const firstCategory = this.categories[0];
+    return firstCategory ? firstCategory.name : undefined;
+  }
 }
 
 export { CategoriesRepository };
