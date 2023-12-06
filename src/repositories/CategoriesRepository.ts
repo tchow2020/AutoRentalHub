@@ -29,6 +29,12 @@ class CategoriesRepository {
     return this.categories;
   }
 
+  findByName(name: string): Category {
+    const category = this.categories.find((category) => category.name === name);
+
+    return category;
+  }
+
   getNameOfFirstCategory(): string | undefined {
     const firstCategory = this.categories[0];
     return firstCategory ? firstCategory.name : undefined;
