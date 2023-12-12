@@ -1,27 +1,28 @@
 import { CategoriesRepository } from "../repositories/CategoriesRepository";
 
-interface IRequest {
-        name: string;
-        description: string;
-}
-
 /**
- * [] - Definir o tipo de retorno
+ * [x] - Definir o tipo de retorno
  * [x] - Alterar o retorno de erro
- * [] - Acessar o repositiorio
- * [] - Retornar algo
+ * [x] - Acessar o repositiorio
 */
 
+interface IRequest {
+    name: string;
+    description: string;
+}
+
 class CreateCategoryService{
-    execute({ description, name}: IRequest){
-        const categoriesRepository = new CategoriesRepository();
-        const categoryAlreadyExists = categoriesRepository.findByName(name);
+    constructor(private categoriesRepository: CategoriesRepository){}
+
+    execute({ description, name}: IRequest): void{
+
+        const categoryAlreadyExists = this.categoriesRepository.findByName(name);
 
         if (categoryAlreadyExists) {
            throw new Error("Category already exists!" ) ;
         }
       
-        categoriesRepository.create({ name, description });
+        this.categoriesRepository.create({ name, description });
        
       
     }
