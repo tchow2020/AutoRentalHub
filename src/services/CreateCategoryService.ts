@@ -1,4 +1,4 @@
-import { CategoriesRepository } from "../repositories/CategoriesRepository";
+import { ICategoriesRepository } from "../repositories/ICategoriesRepository";
 
 /**
  * [x] - Definir o tipo de retorno
@@ -12,11 +12,11 @@ interface IRequest {
 }
 
 class CreateCategoryService{
-    constructor(private categoriesRepository: CategoriesRepository){}
+    constructor(private categoriesRepository: ICategoriesRepository){}
 
     execute({ description, name}: IRequest): void{
 
-        const categoryAlreadyExists = this.categoriesRepository.findByName(name);
+        const categoryAlreadyExists = this.categoriesRepository.findbyName(name);
 
         if (categoryAlreadyExists) {
            throw new Error("Category already exists!" ) ;

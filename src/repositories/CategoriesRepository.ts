@@ -1,18 +1,19 @@
 import { Category } from "../models/Category";
+import { ICategoriesRepository ,ICreateCategoryDTO } from "./ICategoriesRepository";
 
-// DTO => Data transfer object
-interface ICreateCategoryDTO {
-  name: string;
-  description: string;
-}
 
-class CategoriesRepository {
+class CategoriesRepository implements ICategoriesRepository{
   private categories: Category[];
 
   constructor() {
     this.categories = [];
   }
 
+  findbyName(name: string): Category {
+    const category = this.categories.find((category) => category.name === name);
+
+    return category;
+  }
   create({ description, name }: ICreateCategoryDTO): void {
     const category = new Category();
 
@@ -28,13 +29,6 @@ class CategoriesRepository {
   list(): Category[] {
     return this.categories;
   }
-
-  findByName(name: string): Category {
-    const category = this.categories.find((category) => category.name === name);
-
-    return category;
-  }
-
   getNameOfFirstCategory(): string | undefined {
     const firstCategory = this.categories[0];
     return firstCategory ? firstCategory.name : undefined;
