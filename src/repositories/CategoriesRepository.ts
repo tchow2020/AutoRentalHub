@@ -22,7 +22,7 @@ class CategoriesRepository implements ICategoriesRepository{
       description,
       created_at: new Date(),
     });
-
+    console.log(category)
     this.categories.push(category);
   }
 
