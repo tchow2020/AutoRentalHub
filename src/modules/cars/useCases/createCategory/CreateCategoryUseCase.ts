@@ -1,17 +1,12 @@
-import { ICategoriesRepository } from "../repositories/ICategoriesRepository";
+import { ICategoriesRepository } from "../../repositories/ICategoriesRepository";
 
-/**
- * [x] - Definir o tipo de retorno
- * [x] - Alterar o retorno de erro
- * [x] - Acessar o repositiorio
-*/
 
 interface IRequest {
     name: string;
     description: string;
 }
 
-class CreateCategoryService{
+class CreateCategoryUseCase{
     constructor(private categoriesRepository: ICategoriesRepository){}
 
     execute({ description, name}: IRequest): void{
@@ -28,4 +23,4 @@ class CreateCategoryService{
     }
 }
 
-export { CreateCategoryService } 
+export { CreateCategoryUseCase } 
