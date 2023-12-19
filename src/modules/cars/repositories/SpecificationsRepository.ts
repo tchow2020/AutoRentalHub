@@ -17,7 +17,7 @@ class SpecificationsRepository implements ISpecificationsRepository {
             description,
             created_at: new Date(),
         })
-
+        console.log(specification)
         this.specifications.push(specification);
     }
 
