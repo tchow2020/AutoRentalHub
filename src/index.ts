@@ -1,6 +1,6 @@
 import express, { request, response } from "express";
 import { categoriesRoutes } from "./routes/categories.routes";
-import { specificationsRoutes } from "./routes/specification.routs";
+import { specificationsRoutes } from "./routes/specification.routes";
 
 
 const app = express();

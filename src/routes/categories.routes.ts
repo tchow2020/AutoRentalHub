@@ -17,7 +17,7 @@ categoriesRoutes.post("/", (request, response) => {
 categoriesRoutes.get("/", (request, response) => {
   const all = categoriesRepository.list();
 
-  return response.json(all).status(200);
+  return response.json(all).status(200).send();
 });
 
 
