@@ -27,6 +27,8 @@ class CategoriesRepository implements ICategoriesRepository{
   }
 
   list(): Category[] {
+    console.log(this.categories)
+
     return this.categories;
   }
   getNameOfFirstCategory(): string | undefined {
