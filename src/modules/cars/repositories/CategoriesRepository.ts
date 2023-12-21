@@ -2,11 +2,24 @@ import { Category } from "../models/Category";
 import { ICategoriesRepository ,ICreateCategoryDTO } from "./ICategoriesRepository";
 
 
+
 class CategoriesRepository implements ICategoriesRepository{
   private categories: Category[];
 
-  constructor() {
+  private static INSTANCE: CategoriesRepository; 
+
+   private constructor() {
+    // O construtor é chamado apenas uma vez
     this.categories = [];
+  }
+
+    // Método para obter a instância única
+  public static getInstance(): CategoriesRepository{
+    // Cria uma instância apenas se ainda não existir
+    if(!CategoriesRepository.INSTANCE) {
+      CategoriesRepository.INSTANCE = new CategoriesRepository();
+    }
+    return CategoriesRepository.INSTANCE;
   }
 
   findbyName(name: string): Category {

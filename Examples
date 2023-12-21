@@ -7,3 +7,5 @@
 # L => LCP - Liskov Substituion Principle (Princípio de subistituição de Liskov)
 # I => ISP - Interface Segregation Principle (Princípio da Segregação de Interface)
 # D => DIP - Dependency Inversion Principle (Princípio da inversão de Dependência) 
+
+# Singleton Pattern - Conceito de instanciar uma classe sem precisar usar o "new nome da classe" 
