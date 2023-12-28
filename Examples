@@ -11,3 +11,4 @@
 
 # Singleton Pattern - Conceito de instanciar uma classe sem precisar usar o "new nome da classe" 
 
+# Stream - Conceito de ler um arquivo por partes 
