@@ -1,22 +1,44 @@
-import fs from "fs";
 import { parse as csvParse } from "csv-parse";
+import fs from "fs";
+import { ICategoriesRepository } from "../../repositories/ICategoriesRepository";
+
+interface IImportCategory {
+    name: string;
+    description: string;
+}
 
 
 class ImportCategoryUseCase {
-    // Recebe o arquivo vindo de dentro do controller.
-    execute(file: Express.Multer.File): void{ 
-        console.log(file)
+    constructor(private categoriesRepository: ICategoriesRepository) {} 
 
-        const stream = fs.createReadStream(file.path);  /*Faz a leitura do arquivo.*/
-
-        const parseFile = csvParse()
-
-        stream.pipe(parseFile) /*Faz a leitura dos pedaços partidos do arquivo dentro da pasta tmp*/
-
-        parseFile.on("data", async (line)  => {
-            console.log(line)
+    loadcategories(file: Express.Multer.File): Promise<IImportCategory[]> {
+        return new Promise((resolve, reject) => {
+            const stream = fs.createReadStream(file.path);  /*Faz a leitura do arquivo.*/
+            const categories: IImportCategory[] = [];
+    
+            const parseFile = csvParse()
+    
+            stream.pipe(parseFile) /*Pega o pedaço lido do arquivo dentro da pasta "tmp" e passa dentro do parsefile*/
+    
+            parseFile.on("data", async (line)  => {
+               const [name, description] = line;
+               categories.push({ name, description });
+            })
+            .on("end", () => {
+                resolve(categories);
+            })
+            .on("error", (err) => {
+                reject(err);
+            })
         })
     }
+
+    // Recebe o arquivo vindo de dentro do controller.
+    async execute(file: Express.Multer.File): Promise<void> { 
+        const categories = await this.loadcategories(file);
+        console.log(categories);
+    }
+    
 }
 
 export { ImportCategoryUseCase }
