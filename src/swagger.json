@@ -1,0 +1,50 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Auto Rental Hub",
+        "description": "This is an Auto Rental Hub",
+        "version": "1.0.0",
+        "contact": {
+            "email":"lgmds2017@outlook.com",
+            "discord": "tchow2020"
+        }
+    },
+    "paths": {
+        "/categories": {
+            "post": {
+                "tags": ["Category"],
+                "summary": "Creat a category",
+                "description": "Create a new Category",
+                "requestBody": {
+                  "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "description": {
+                                    "type": "string"
+                                }
+                            },
+                            "example": {
+                                "name": "category name sample",
+                                "description": "Category description sample"
+                            }
+                        }
+                    }
+                  }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created category"
+                    },
+                    "500": {
+                        "description": "Category already exists"
+                    }
+                }
+            }
+        }
+    }
+}
