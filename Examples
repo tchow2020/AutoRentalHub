@@ -14,3 +14,5 @@
 # Stream - Conceito de ler um arquivo por partes 
 
 # Promise - Uma Promise é um objeto que representa o resultado assíncrono de uma operação. Ela é usada para trabalhar com operações assíncronas de forma mais limpa e eficiente.
+
+# Async - Async é usada para criar funções assíncronas. Funções assíncronas são aquelas que retornam uma Promise e permitem o uso de await para pausar a execução até que a Promise seja resolvida ou rejeitada. Isso facilita a escrita de código assíncrono de forma mais síncrona e legível.

@@ -1,6 +1,7 @@
 import { parse as csvParse } from "csv-parse";
 import fs from "fs";
 import { ICategoriesRepository } from "../../repositories/ICategoriesRepository";
+import { Category } from "../../models/Category";
 
 interface IImportCategory {
     name: string;
@@ -36,7 +37,19 @@ class ImportCategoryUseCase {
     // Recebe o arquivo vindo de dentro do controller.
     async execute(file: Express.Multer.File): Promise<void> { 
         const categories = await this.loadcategories(file);
-        console.log(categories);
+
+        categories.map( async category => {
+            const { name, description} = category;
+
+            const existCategory = this.categoriesRepository.findbyName(name);
+
+            if(!existCategory) {
+                this.categoriesRepository.create( {
+                    name,
+                    description,
+                });
+            }
+        })
     }
     
 }
