@@ -1,10 +1,10 @@
 import express from "express";
 
-import { categoriesRoutes } from "./routes/categories.routes";
-import { specificationsRoutes } from "./routes/specification.routes";
+import { categoriesRoutes } from "./categories.routes";
+import { specificationsRoutes } from "./specification.routes";
 
 import swaggerUi from 'swagger-ui-express';
-import swaggerFile from "./swagger.json";
+import swaggerFile from "../swagger.json";
 
 
 const app = express();
