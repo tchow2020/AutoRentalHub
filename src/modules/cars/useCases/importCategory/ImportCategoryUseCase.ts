@@ -1,7 +1,6 @@
 import { parse as csvParse } from "csv-parse";
 import fs from "fs";
 import { ICategoriesRepository } from "../../repositories/ICategoriesRepository";
-import { Category } from "../../models/Category";
 
 interface IImportCategory {
     name: string;
@@ -26,6 +25,7 @@ class ImportCategoryUseCase {
                categories.push({ name, description });
             })
             .on("end", () => {
+                fs.promises.unlink(file.path);
                 resolve(categories);
             })
             .on("error", (err) => {
