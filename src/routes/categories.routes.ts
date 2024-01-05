@@ -13,6 +13,7 @@ categoriesRoutes.post("/", (request, response) => {
 });
 
 categoriesRoutes.get("/", (request, response) => {
+  console.log(request.headers['x-forwarded-for'] || request.connection.remoteAddress)
   return listCategoriesController.handle(request, response)
 });
 
