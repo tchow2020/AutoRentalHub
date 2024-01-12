@@ -3,14 +3,14 @@ import { Category } from "../models/Category";
 
 // DTO => Data transfer object
 interface ICreateCategoryDTO {
-    name: string;
-    description: string;
-  }
+  name: string;
+  description: string;
+}
 
 interface ICategoriesRepository{
-    findbyName(name: string): Category
-    list(): Category[];
-    create({ name, description } : ICreateCategoryDTO): void;
+  findbyName(name: string): Category
+  list(): Category[];
+  create({ name, description } : ICreateCategoryDTO): void;
 }
 
 export { ICategoriesRepository, ICreateCategoryDTO };

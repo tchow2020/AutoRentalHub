@@ -16,3 +16,11 @@
 # Promise - Uma Promise é um objeto que representa o resultado assíncrono de uma operação. Ela é usada para trabalhar com operações assíncronas de forma mais limpa e eficiente.
 
 # Async - Async é usada para criar funções assíncronas. Funções assíncronas são aquelas que retornam uma Promise e permitem o uso de await para pausar a execução até que a Promise seja resolvida ou rejeitada. Isso facilita a escrita de código assíncrono de forma mais síncrona e legível.
+
+# Docker - É uma ferramenta que facilita a automação, implantação e execução de aplicativos em contêineres. Contêineres são ambientes leves e portáteis que encapsulam o software e suas dependências, permitindo que eles sejam executados de maneira consistente em diferentes ambientes.
+# Examples Dcoker:
+# Ferramenta para criação de containers
+# Container: Ambiente isolado
+# Imagens: Instruções para criação de um container
+# O que "roda" localmente "roda" em produção
+# Mesmo SO, compartilhando recursos da máquina host
