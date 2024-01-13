@@ -1,0 +1,10 @@
+version: "3.7"
+
+services:
+  app:
+    build: .
+    container_name: AutoRentalHub
+    ports:
+     - 6661:6661
+    volumes:
+      - .:/usr/app
