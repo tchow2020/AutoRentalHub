@@ -1,6 +1,20 @@
 version: "3.7"
 
 services:
+  database:
+    image: postgres
+    container_name: postgres_hub
+    restart: always
+    ports:
+     - 5432:5432
+    environment:
+      - POSTGRES_USER=docker
+      - POSTGRES_PASSWORD=docker
+      - POSTGRES_DB=mark1
+    volumes:
+      - pgdata:/data/postgres
+    network_mode: host
+
   app:
     build: .
     container_name: AutoRentalHub
@@ -8,3 +22,9 @@ services:
      - 6661:6661
     volumes:
       - .:/usr/app
+    network_mode: host
+
+
+volumes:
+  pgdata:
+    driver: local
