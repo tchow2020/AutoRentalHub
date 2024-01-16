@@ -26,3 +26,7 @@
 # Mesmo SO, compartilhando recursos da máquina host
 # Comandos Docker: docker -p porta:porta nome da imagem (Cria a imagem) || docker run -p porta:porta nome da imagem (Executa a imagem que foi criada) || docker stop <ID ou nome-do-container> || docker compose up (Para exe um container apartir de um file "docker-compose.yml")
 # docker rm <ID ou nome-do-container> (para remover um container) || docker compose stop (Parar o container) ||  docker compose down (Remover um container) ||  docker compose start (Rodar o container) 
+
+# TypeOrm - é um tipo de ORM meio que ele vai fazer uma ponte que interliga a forma como será montada as tabelas e colunas no banco de dados.
+# Para fazer a primeira "CRIAÇÃO DO ARQUIVO" eu usei um comando que foi: (npm run typeorm -- migration:create --name CreateCategories), tive que separa pois estava dando erro, mas de resto é só configurar seu arquivo ormconfig.json com o package.json.
+# Para executar as migrations dentro do arquivo se usa o: npm run typeorm migration:run || Para retirar a migration de dentro do banco: npm run typeorm migration:revert.
