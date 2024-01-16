@@ -8,9 +8,9 @@ interface ICreateCategoryDTO {
 }
 
 interface ICategoriesRepository{
-  findbyName(name: string): Category
-  list(): Category[];
-  create({ name, description } : ICreateCategoryDTO): void;
+  findbyName(name: string): Promise<Category> 
+  list(): Promise<Category[]>;
+  create({ name, description } : ICreateCategoryDTO): Promise<void>;
 }
 
 export { ICategoriesRepository, ICreateCategoryDTO };
