@@ -19,7 +19,6 @@ class CreateCategoryUseCase{
       
         this.categoriesRepository.create({ name, description });
        
-      
     }
 }
 
