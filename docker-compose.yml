@@ -1,4 +1,4 @@
-version: "3.7"
+version: "3.9"
 
 services:
   database:
@@ -6,7 +6,7 @@ services:
     container_name: postgres_hub
     restart: always
     ports:
-     - 5432:5432
+      - 5432:5432
     environment:
       - POSTGRES_USER=docker
       - POSTGRES_PASSWORD=docker
@@ -17,10 +17,15 @@ services:
   app:
     build: .
     container_name: AutoRentalHub
+    restart: always
     ports:
-     - 6661:6661
+      - 3333:3333
     volumes:
       - .:/usr/app
+    links:
+      - database
+    depends_on:
+      - database
 
 
 volumes:

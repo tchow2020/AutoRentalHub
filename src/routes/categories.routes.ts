@@ -13,7 +13,6 @@ categoriesRoutes.post("/", async (request, response) => {
 });
 
 categoriesRoutes.get("/", (request, response) => {
-  
   return listCategoriesController.handle(request, response)
 });
 
