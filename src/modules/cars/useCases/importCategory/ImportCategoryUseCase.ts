@@ -35,16 +35,17 @@ class ImportCategoryUseCase {
     }
 
     // Recebe o arquivo vindo de dentro do controller.
-    async execute(file: Express.Multer.File): Promise<void> { 
+    async execute(file: Express.Multer.File): Promise<void> {
         const categories = await this.loadcategories(file);
 
         categories.map( async category => {
+            
             const { name, description} = category;
 
-            const existCategory = this.categoriesRepository.findbyName(name);
+            const existCategory = await this.categoriesRepository.findbyName(name);
 
             if(!existCategory) {
-                this.categoriesRepository.create( {
+                await this.categoriesRepository.create( {
                     name,
                     description,
                 });

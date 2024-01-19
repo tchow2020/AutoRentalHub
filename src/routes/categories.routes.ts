@@ -1,7 +1,7 @@
 import { Router } from "express";
 import createCategoryController from "../modules/cars/useCases/createCategory";
 import listCategoriesController  from "../modules/cars/useCases/listCategories";
-import { importCategoryController } from "../modules/cars/useCases/importCategory";
+import importCategoryController from "../modules/cars/useCases/importCategory";
 import multer from "multer";
 
 const categoriesRoutes = Router();
@@ -16,8 +16,8 @@ categoriesRoutes.get("/", async (request, response) => {
   return await listCategoriesController().handle(request, response)
 });
 
-categoriesRoutes.post("/import", upload.single("file"), (request, response) => {
-  return importCategoryController.handle(request, response);
+categoriesRoutes.post("/import", upload.single("file"), async (request, response) => {
+  return importCategoryController().handle(request, response);
 })
 
 export { categoriesRoutes };
