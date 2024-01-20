@@ -1,17 +1,15 @@
 import { Router} from "express";
-import { createSpecificationController } from "../modules/cars/useCases/createSpecification";
-// import { ISpecificationsRepository } from "../modules/cars/repositories/ISpecificationsRepository";
+import createSpecificationController from "../modules/cars/useCases/createSpecification";
+
 
 const specificationsRoutes = Router();
 
 specificationsRoutes.post("/", async (request, response) => {
-   return await createSpecificationController.handle(request, response);
+   return await createSpecificationController().handle(request, response);
 })
 
-// specificationsRoutes.get("/", (request, response) => {
-//     const specifications = ISpecificationsRepository;
-
-//     return response.json(specifications).status(200).send();
-// })
+specificationsRoutes.get("/", async (request, response) => {
+    return await 
+})
 
 export { specificationsRoutes }
