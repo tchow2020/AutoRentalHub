@@ -1,6 +1,6 @@
 import { Router} from "express";
 import createSpecificationController from "../modules/cars/useCases/createSpecification";
-
+import listspecificationsController from "../modules/cars/useCases/listSpecification";
 
 const specificationsRoutes = Router();
 
@@ -9,7 +9,7 @@ specificationsRoutes.post("/", async (request, response) => {
 })
 
 specificationsRoutes.get("/", async (request, response) => {
-    return await 
+    return await listspecificationsController().handle(request, response);
 })
 
 export { specificationsRoutes }
