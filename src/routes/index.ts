@@ -1,3 +1,4 @@
+import "reflect-metadata"; 
 import express from "express";
 
 import { categoriesRoutes } from "./categories.routes";
@@ -6,6 +7,7 @@ import { specificationsRoutes } from "./specification.routes";
 import swaggerUi from 'swagger-ui-express';
 import swaggerFile from "../swagger.json";
 
+import "../shared/container";
 
 const app = express();
 
