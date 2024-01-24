@@ -5,36 +5,38 @@
         "description": "This is an Auto Rental Hub",
         "version": "1.0.0",
         "contact": {
-            "email":"lgmds2017@outlook.com",
+            "email": "lgmds2017@outlook.com",
             "discord": "tchow2020"
         }
     },
     "paths": {
         "/categories": {
             "post": {
-                "tags": ["Category"],
+                "tags": [
+                    "Category"
+                ],
                 "summary": "Creat a category",
                 "description": "Create a new Category",
                 "requestBody": {
-                  "content": {
-                    "application/json": {
-                        "schema": {
-                            "type": "object",
-                            "properties": {
-                                "name": {
-                                    "type": "string"
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "description": {
+                                        "type": "string"
+                                    }
                                 },
-                                "description": {
-                                    "type": "string"
+                                "example": {
+                                    "name": "category name sample",
+                                    "description": "Category description sample"
                                 }
-                            },
-                            "example": {
-                                "name": "category name sample",
-                                "description": "Category description sample"
                             }
                         }
                     }
-                  }
                 },
                 "responses": {
                     "201": {
@@ -45,26 +47,27 @@
                     }
                 }
             },
-
             "get": {
-                "tags": ["Category"],
+                "tags": [
+                    "Category"
+                ],
                 "summary": "List all categories",
                 "description": "List all categories",
                 "responses": {
-                    "200" : {
+                    "200": {
                         "description": "success",
                         "content": {
-                            "application/json":{
-                                "schema":{
+                            "application/json": {
+                                "schema": {
                                     "type": "array",
                                     "items": {
                                         "type": "object",
                                         "properties": {
                                             "name": {
-                                                "type":"string"
+                                                "type": "string"
                                             },
                                             "description": {
-                                                "type":"string"
+                                                "type": "string"
                                             }
                                         }
                                     }
@@ -72,6 +75,72 @@
                             }
                         }
                     }
+                }
+            }
+        },
+        "/categories/import": {
+            "post": {
+                "tags": ["Category"],
+                "summary": "Upload a new category",
+                "description": "Uploadd a new category",
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "file": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created"
+                    }
+                }
+            }
+        },
+        "/specifications": {
+            "post": {
+                "tags": [
+                    "Specifications"
+                ],
+                "summary": "Create a new specification",
+                "description": "Create a new specifications",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/definitions/Specification"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created"
+                    },
+                    "500": {
+                        "description": "Specification already exists!"
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "Specification": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
                 }
             }
         }
