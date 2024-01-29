@@ -32,7 +32,6 @@ class User {
             this.id = uuidv4();
         }
     }
-
 }
 
 export { User }
