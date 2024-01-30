@@ -20,7 +20,7 @@ class UsersRepository implements IUsersRepository {
             driver_license, 
             password
         });
-
+        console.log(user);
         await this.repository.save(user);
     }
 }
