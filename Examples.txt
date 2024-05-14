@@ -9,7 +9,7 @@
 # I => ISP - Interface Segregation Principle (Princípio da Segregação de Interface)
 # D => DIP - Dependency Inversion Principle (Princípio da inversão de Dependência) 
 
-# Singleton Pattern - Conceito de instanciar uma classe sem precisar usar o "new nome da classe" 
+# Singleton Pattern - Conceito de instanciar uma classe sem precisar usar o "new nome da classe"
 
 # Stream - Conceito de ler um arquivo por partes 
 
