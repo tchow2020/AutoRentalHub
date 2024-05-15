@@ -1,33 +1,31 @@
-import { Repository, getRepository } from "typeorm"
+import { type Repository, getRepository } from 'typeorm'
 
-import { ICreateUserDTO } from "../../dtos/ICreateUserDTO"
-import { User } from "../../entities/User"
-import { IUsersRepository } from "../IUsersRepository"
-
+import type { ICreateUserDTO } from '../../dtos/ICreateUserDTO'
+import { User } from '../../entities/User'
+import type { IUsersRepository } from '../IUsersRepository'
 
 class UsersRepository implements IUsersRepository {
-    private repository: Repository<User>
+	private repository: Repository<User>
 
-    constructor() {
-        this.repository = getRepository(User);
-    }
+	constructor() {
+		this.repository = getRepository(User)
+	}
 
-    async create({name, email, driver_license, password}: ICreateUserDTO): Promise<void> {
-        const user = this.repository.create({
-            name, 
-            email, 
-            driver_license, 
-            password
-        });
-        console.log(user);
-        await this.repository.save(user);
-    }
+	async create({ name, email, driver_license, password }: ICreateUserDTO): Promise<void> {
+		const user = this.repository.create({
+			name,
+			email,
+			driver_license,
+			password
+		})
+		await this.repository.save(user)
+	}
 
-    async findByEmail(email: string): Promise<User> {
-        const user = await this.repository.findOne({ email });
+	async findByEmail(email: string): Promise<User> {
+		const user = await this.repository.findOne({ email })
 
-        return user
-    }
+		return user
+	}
 }
 
 export { UsersRepository }
