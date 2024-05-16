@@ -1,15 +1,18 @@
-import { Router} from "express";
-import { CreateSpecificationController } from "../modules/cars/useCases/createSpecification/CreateSpecificationController";
-import listspecificationsController from "../modules/cars/useCases/listSpecification";
+import { Router } from 'express'
+import { CreateSpecificationController } from '../modules/cars/useCases/createSpecification/CreateSpecificationController'
+import listspecificationsController from '../modules/cars/useCases/listSpecification'
+import { ensureAuthenticated } from '../middlewares/ensureAuthenticated'
 
-const specificationsRoutes = Router();
+const specificationsRoutes = Router()
 
-const createSpecificationController = new CreateSpecificationController();
+const createSpecificationController = new CreateSpecificationController()
 
-specificationsRoutes.post("/", createSpecificationController.handle)
+specificationsRoutes.post('/', createSpecificationController.handle)
 
-specificationsRoutes.get("/", async (request, response) => {
-    return await listspecificationsController().handle(request, response);
+specificationsRoutes.use(ensureAuthenticated)
+
+specificationsRoutes.get('/', async (request, response) => {
+	return await listspecificationsController().handle(request, response)
 })
 
 export { specificationsRoutes }
