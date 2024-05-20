@@ -2,6 +2,7 @@ import { compare } from "bcryptjs"
 import { sign } from "jsonwebtoken"
 import { inject, injectable } from "tsyringe"
 
+import { AppError } from "../../../../erros/AppError"
 import type { IUsersRepository } from "../../repositories/IUsersRepository"
 
 
@@ -29,13 +30,13 @@ class AuthenticateUserUseCase {
         const user = await this.usersRepository.findByEmail(email)
 
         if(!user) {
-            throw new Error("Email of password incorrect!")
+            throw new AppError("Email of password incorrect!")
         }
 
         const passwordMatch = await compare(password, user.password)
 
         if(!passwordMatch) {
-            throw new Error("Email of password incorrect!");
+            throw new AppError("Email of password incorrect!");
         }
 
         const token = sign({}, "54866da31e062e8e6019513b26adf9de", {

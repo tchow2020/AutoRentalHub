@@ -1,6 +1,7 @@
 import { inject, injectable } from "tsyringe"
 
-import { ICategoriesRepository } from "../../repositories/ICategoriesRepository";
+import type { ICategoriesRepository } from "../../repositories/ICategoriesRepository";
+import { AppError } from "../../../../erros/AppError";
 
 
 interface IRequest {
@@ -19,7 +20,7 @@ class CreateCategoryUseCase{
         const categoryAlreadyExists = await this.categoriesRepository.findbyName(name);
 
         if (categoryAlreadyExists) {
-           throw new Error("Category already exists!");
+           throw new AppError("Category already exists!");
         }
       
         this.categoriesRepository.create({ name, description });

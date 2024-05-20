@@ -1,8 +1,9 @@
 import { inject, injectable } from "tsyringe";
 import { hash } from "bcryptjs"
 
-import { IUsersRepository } from "../../repositories/IUsersRepository";
-import { ICreateUserDTO } from "../../dtos/ICreateUserDTO";
+import type { IUsersRepository } from "../../repositories/IUsersRepository";
+import type { ICreateUserDTO } from "../../dtos/ICreateUserDTO";
+import { AppError } from "../../../../erros/AppError";
 
 
 @injectable()
@@ -17,7 +18,7 @@ class CreateUserUseCase {
         const userAlreadyExists = await this.usersRepository.findByEmail(email);
 
         if(userAlreadyExists) {
-            throw new Error(`User ${name} already exists`)
+            throw new AppError(`User ${name} already exists`)
         }
 
         const passwordHash = await hash(password, 8);

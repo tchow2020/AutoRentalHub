@@ -7,9 +7,8 @@ const specificationsRoutes = Router()
 
 const createSpecificationController = new CreateSpecificationController()
 
-specificationsRoutes.post('/', createSpecificationController.handle)
-
 specificationsRoutes.use(ensureAuthenticated)
+specificationsRoutes.post('/', createSpecificationController.handle)
 
 specificationsRoutes.get('/', async (request, response) => {
 	return await listspecificationsController().handle(request, response)

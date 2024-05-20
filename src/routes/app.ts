@@ -1,5 +1,6 @@
 import 'reflect-metadata'
-import express from 'express'
+import express, { type Request, type Response, type NextFunction } from 'express'
+import 'express-async-errors'
 
 import { categoriesRoutes } from './categories.routes'
 import { specificationsRoutes } from './specification.routes'
@@ -10,6 +11,7 @@ import swaggerFile from '../swagger.json'
 
 import '../shared/container'
 import { authenticateRoutes } from './authenticate.routes'
+import { AppError } from '../erros/AppError'
 
 const app = express()
 
@@ -21,5 +23,18 @@ app.use('/categories', categoriesRoutes)
 app.use('/specifications', specificationsRoutes)
 app.use('/users', usersRouters)
 app.use(authenticateRoutes)
+
+app.use((err: Error, request: Request, response: Response, next: NextFunction) => {
+	if (err instanceof AppError) {
+		return response.status(err.statusCode).json({
+			message: err.message
+		})
+	}
+
+	return response.status(500).json({
+		status: 'error',
+		message: `Internal server error - ${err.message}`
+	})
+})
 
 export { app }
