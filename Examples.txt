@@ -1,7 +1,7 @@
 # npm install --save-dev typescript : Comando para instalar o TS
 # npm install ts-node-dev -D: Lib para executar na aplicação para converter os código TS em JS
 # Multer lib para fazer upload de arquivo.
-# Opcional: Axios || fetch 
+# Opcional: Axios || fetch - Libs para fazer requisições em API
 
 # SOLID
 # S => SRP - Single Responsability Principle (Princípio da Responsabilidade única)
