@@ -8,7 +8,7 @@
 # O => OCP - Open-Closed Principle (Princípio aberto/fechado)
 # L => LCP - Liskov Substituion Principle (Princípio de subistituição de Liskov)
 # I => ISP - Interface Segregation Principle (Princípio da Segregação de Interface)
-# D => DIP - Dependency Inversion Principle (Princípio da inversão de Dependência) 
+# D => DIP - Dependency Inversion Principle (Princípio da inversão de Dependência)
 
 # Singleton Pattern - Conceito de instanciar uma classe sem precisar usar o "new nome da classe"
 
@@ -26,7 +26,9 @@
 # O que "roda" localmente "roda" em produção
 # Mesmo SO, compartilhando recursos da máquina host
 # Comandos Docker: docker -p porta:porta nome da imagem (Cria a imagem) || docker run -p porta:porta nome da imagem (Executa a imagem que foi criada) || docker stop <ID ou nome-do-container> || docker compose up (Para exe um container apartir de um file "docker-compose.yml")
-# docker rm <ID ou nome-do-container> (para remover um container) || docker compose stop (Parar o container) ||  docker compose down (Remover um container) ||  docker compose start (Rodar o container) 
+# docker rm <ID ou nome-do-container> (para remover um container) || docker compose stop (Parar o container) ||  docker compose down (Remover um container)
+# se quiser rodar um comando para criar container do docker via terminal - docker run --name ignite-challenge-database-queries -e POSTGRES_DB=queries_challenge -e POSTGRES_PASSWORD=docker -p 5432:5432 -d postgres
+||  docker compose start (Rodar o container) 
 # Rodar o comando docker-compose up --build para recriar a imagem quando adiconar novas funções para o container.
 
 
