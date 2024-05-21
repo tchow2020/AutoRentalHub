@@ -8,6 +8,7 @@ interface IPayload {
 }
 
 export async function ensureAuthenticated(request: Request, response: Response, next: NextFunction) {
+	// Parei aqui
 	const authHeader = request.headers.authorization
 
 	if (!authHeader) {
