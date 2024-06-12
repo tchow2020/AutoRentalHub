@@ -1,35 +1,51 @@
-# npm install --save-dev typescript : Comando para instalar o TS
-# npm install ts-node-dev -D: Lib para executar na aplicação para converter os código TS em JS
-# Multer lib para fazer upload de arquivo.
-# Opcional: Axios || fetch - Libs para fazer requisições em API
+## npm install --save-dev typescript : Comando para instalar o TS
+## npm install ts-node-dev -D: Lib para executar na aplicação para converter os código TS em JS
+## Multer lib para fazer upload de arquivo.
+## Opcional: Axios || fetch - Libs para fazer requisições em API
 
-# SOLID
-# S => SRP - Single Responsability Principle (Princípio da Responsabilidade única)
-# O => OCP - Open-Closed Principle (Princípio aberto/fechado)
-# L => LCP - Liskov Substituion Principle (Princípio de subistituição de Liskov)
-# I => ISP - Interface Segregation Principle (Princípio da Segregação de Interface)
-# D => DIP - Dependency Inversion Principle (Princípio da inversão de Dependência) 
+###########
+## SOLID ##
+###########
+## S => SRP - Single Responsability Principle (Princípio da Responsabilidade única)
+## O => OCP - Open-Closed Principle (Princípio aberto/fechado)
+## L => LCP - Liskov Substituion Principle (Princípio de subistituição de Liskov)
+## I => ISP - Interface Segregation Principle (Princípio da Segregação de Interface)
+## D => DIP - Dependency Inversion Principle (Princípio da inversão de Dependência) 
 
-# Singleton Pattern - Conceito de instanciar uma classe sem precisar usar o "new nome da classe"
+## Singleton Pattern - Conceito de instanciar uma classe sem precisar usar o "new nome da classe"
 
-# Stream - Conceito de ler um arquivo por partes 
+## Stream - Conceito de ler um arquivo por partes 
 
-# Promise - Uma Promise é um objeto que representa o resultado assíncrono de uma operação. Ela é usada para trabalhar com operações assíncronas de forma mais limpa e eficiente.
+## Promise - Uma Promise é um objeto que representa o resultado assíncrono de uma operação. Ela é usada para trabalhar com operações assíncronas de forma mais limpa e eficiente.
 
-# Async - Async é usada para criar funções assíncronas. Funções assíncronas são aquelas que retornam uma Promise e permitem o uso de await para pausar a execução até que a Promise seja resolvida ou rejeitada. Isso facilita a escrita de código assíncrono de forma mais síncrona e legível.
+## Async - Async é usada para criar funções assíncronas. Funções assíncronas são aquelas que retornam uma Promise e permitem o uso de await para pausar a execução até que a Promise seja resolvida ou rejeitada. Isso facilita a escrita de código assíncrono de forma mais síncrona e legível.
 
-# Docker - É uma ferramenta que facilita a automação, implantação e execução de aplicativos em contêineres. Contêineres são ambientes leves e portáteis que encapsulam o software e suas dependências, permitindo que eles sejam executados de maneira consistente em diferentes ambientes.
-# Examples Docker:
-# Ferramenta para criação de containers
-# Container: Ambiente isolado
-# Imagens: Instruções para criação de um container
-# O que "roda" localmente "roda" em produção
-# Mesmo SO, compartilhando recursos da máquina host
-# Comandos Docker: docker -p porta:porta nome da imagem (Cria a imagem) || docker run -p porta:porta nome da imagem (Executa a imagem que foi criada) || docker stop <ID ou nome-do-container> || docker compose up (Para exe um container apartir de um file "docker-compose.yml")
-# docker rm <ID ou nome-do-container> (para remover um container) || docker compose stop (Parar o container) ||  docker compose down (Remover um container) ||  docker compose start (Rodar o container) 
-# Rodar o comando docker-compose up --build para recriar a imagem quando adiconar novas funções para o container.
+############
+## Docker ## - É uma ferramenta que facilita a automação, implantação e execução de aplicativos em contêineres. Contêineres são ambientes leves e portáteis que encapsulam o software e suas dependências, permitindo que eles sejam executados de maneira consistente em diferentes ambientes.
+############
+## Examples Docker:
+## Ferramenta para criação de containers
+## Container: Ambiente isolado
+## Imagens: Instruções para criação de um container
+## O que "roda" localmente "roda" em produção
+## Mesmo SO, compartilhando recursos da máquina host
+## Comandos Docker: docker -p porta:porta nome da imagem (Cria a imagem) || docker run -p porta:porta nome da imagem (Executa a imagem que foi criada) || docker stop <ID ou nome-do-container> || docker compose up (Para exe um container apartir de um file "docker-compose.yml")
+## docker rm <ID ou nome-do-container> (para remover um container) || docker compose stop (Parar o container) ||  docker compose down (Remover um container) ||  docker compose start (Rodar o container) 
+## Rodar o comando docker-compose up --build para recriar a imagem quando adiconar novas funções para o container.
 
+############
+# TypeOrm ## - é um tipo de ORM meio que ele vai fazer uma ponte que interliga a forma como será montada as tabelas e colunas no banco de dados.
+############
+## Para fazer a primeira "CRIAÇÃO DO ARQUIVO" eu usei um comando que foi: (npm run typeorm -- migration:create --name CreateCategories), tive que separa pois estava dando erro, mas de resto é só configurar seu arquivo ormconfig.json com o package.json.
+## Para executar as migrations dentro do arquivo se usa o: npm run typeorm migration:run || Para retirar a migration de dentro do banco: npm run typeorm migration:revert.
 
-# TypeOrm - é um tipo de ORM meio que ele vai fazer uma ponte que interliga a forma como será montada as tabelas e colunas no banco de dados.
-# Para fazer a primeira "CRIAÇÃO DO ARQUIVO" eu usei um comando que foi: (npm run typeorm -- migration:create --name CreateCategories), tive que separa pois estava dando erro, mas de resto é só configurar seu arquivo ormconfig.json com o package.json.
-# Para executar as migrations dentro do arquivo se usa o: npm run typeorm migration:run || Para retirar a migration de dentro do banco: npm run typeorm migration:revert.
+############
+## Testes ##
+############
+## Testes Unitários - O teste unitário consiste em verificar o comportamento das menores unidades em sua aplicação. Tecnicamente, isso seria uma classe ou até mesmo um método de classe em línguas orientadas a objetos.
+
+# Testes de Integração - são testes que pegam todas as camdas da aplicação por ex:
+-> routes -> controllers -> service -> repository
+<- repository <- service <- controllers <- routes
+
+## Metodologia TDD -  Test Driven Development
