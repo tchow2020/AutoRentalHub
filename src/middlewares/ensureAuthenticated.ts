@@ -8,7 +8,6 @@ interface IPayload {
 }
 
 export async function ensureAuthenticated(request: Request, response: Response, next: NextFunction) {
-	// Parei aqui
 	const authHeader = request.headers.authorization
 
 	if (!authHeader) {
@@ -28,7 +27,7 @@ export async function ensureAuthenticated(request: Request, response: Response, 
 		}
 
 		request.user = {
-			id: user_id
+			id: user_id,
 		}
 
 		next()

@@ -24,8 +24,6 @@ describe('Create Category', () => {
 
 		const categoryCreated = await categoriesRepositoryInMemory.findbyName(category.name)
 
-		console.log(categoryCreated)
-
 		expect(categoryCreated).toHaveProperty('id')
 	})
 

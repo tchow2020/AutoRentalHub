@@ -18,20 +18,17 @@ class UsersRepository implements IUsersRepository {
 			driver_license,
 			password,
 			avatar,
-			id
+			id,
 		})
 		await this.repository.save(user)
 	}
 
 	async findByEmail(email: string): Promise<User> {
-		const user = await this.repository.findOne({ email })
-
-		return user
+		return await this.repository.findOne({ email })
 	}
 
 	async findById(id: string): Promise<User> {
-		const user = await this.repository.findOne(id)
-		return user
+		return await this.repository.findOne(id)
 	}
 }
 

@@ -29,6 +29,10 @@ class AuthenticateUserUseCase {
 	async execute({ email, password }: IRequest): Promise<IResponse> {
         const user = await this.usersRepository.findByEmail(email)
 
+        if (!user) {
+            throw new AppError("User not found!", 404)
+        }
+
         if(!user) {
             throw new AppError("Email of password incorrect!")
         }

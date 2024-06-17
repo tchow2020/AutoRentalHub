@@ -1,7 +1,7 @@
 import type { Response, Request } from 'express'
 import { container } from 'tsyringe'
 
-import { UpdateUserAvatarUseCase } from './UpdateUserAvatarUseCase'
+import { UpdateUserAvatarUseCase } from './updateUserAvatarUseCase'
 
 class UpdateUserAvatarController {
 	async handle(request: Request, response: Response): Promise<Response> {

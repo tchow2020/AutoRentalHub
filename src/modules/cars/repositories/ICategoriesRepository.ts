@@ -1,16 +1,15 @@
-import { Category } from "../entities/Category";
-
+import type { Category } from '../entities/Category'
 
 // DTO => Data transfer object
 interface ICreateCategoryDTO {
-  name: string;
-  description: string;
+	name: string
+	description: string
 }
 
-interface ICategoriesRepository{
-  findbyName(name: string): Promise<Category> 
-  list(): Promise<Category[]>;
-  create({ name, description } : ICreateCategoryDTO): Promise<void>;
+interface ICategoriesRepository {
+	findbyName(name: string): Promise<Category>
+	list(): Promise<Category[]>
+	create({ name, description }: ICreateCategoryDTO): Promise<void>
 }
 
-export { ICategoriesRepository, ICreateCategoryDTO };
+export type { ICategoriesRepository, ICreateCategoryDTO }

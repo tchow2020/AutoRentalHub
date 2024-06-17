@@ -19,7 +19,6 @@ class CategoriesRepository implements ICategoriesRepository {
 			description,
 			name,
 		})
-		console.log(category)
 		await this.repository.save(category)
 	}
 
