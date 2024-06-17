@@ -1,3 +1,4 @@
+import { AppError } from '../../../../erros/AppError'
 import type { ICreateUserDTO } from '../../dtos/ICreateUserDTO'
 import { UsersRepositoryInMemory } from '../../repositories/implementations/In-memory/UsersRepositoryInMemory'
 import { CreateUserUseCase } from '../createUser/CreateUserUseCase'
@@ -14,7 +15,7 @@ describe('Authenticate User', () => {
 		createUserUseCase = new CreateUserUseCase(usersRepositoryInMemory)
 	})
 
-	it('Shout be able to authenticate an user', async () => {
+	it('Shoud be able to authenticate an user', async () => {
 		const user: ICreateUserDTO = {
 			driver_license: '00123',
 			email: 'lgmdsTest@Test.com',
@@ -29,5 +30,31 @@ describe('Authenticate User', () => {
 		})
 
 		expect(result).toHaveProperty('token')
+	})
+
+	it('Shoud not be able to authenticate an noneexistent user', () => {
+		expect(async () => {
+			await authenticateUserUseCase.execute({
+				email: 'false@email.com',
+				password: '1234',
+			})
+		}).rejects.toBeInstanceOf(AppError)
+	})
+
+	it('Shoud not be able to authenticate with incorrect password', () => {
+		expect(async () => {
+			const user: ICreateUserDTO = {
+				driver_license: '9999',
+				email: 'user@user.com',
+				password: '1234',
+				name: 'User test error',
+			}
+			await createUserUseCase.execute(user)
+
+			await authenticateUserUseCase.execute({
+				email: user.email,
+				password: 'IncorrectPassword',
+			})
+		}).rejects.toBeInstanceOf(AppError)
 	})
 })

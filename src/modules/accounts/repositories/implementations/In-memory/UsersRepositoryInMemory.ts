@@ -8,7 +8,7 @@ class UsersRepositoryInMemory implements IUsersRepository {
 	async create({ driver_license, email, name, password }: ICreateUserDTO): Promise<void> {
 		const user = new User()
 
-		Object({
+		Object.assign(user, {
 			driver_license,
 			email,
 			name,

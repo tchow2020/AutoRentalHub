@@ -29,18 +29,14 @@ class AuthenticateUserUseCase {
 	async execute({ email, password }: IRequest): Promise<IResponse> {
         const user = await this.usersRepository.findByEmail(email)
 
-        if (!user) {
-            throw new AppError("User not found!", 404)
-        }
-
         if(!user) {
-            throw new AppError("Email of password incorrect!")
+            throw new AppError("Email of password incorrect!", 401)
         }
 
         const passwordMatch = await compare(password, user.password)
 
         if(!passwordMatch) {
-            throw new AppError("Email of password incorrect!");
+            throw new AppError("Email of password incorrect!", 400);
         }
 
         const token = sign({}, "54866da31e062e8e6019513b26adf9de", {

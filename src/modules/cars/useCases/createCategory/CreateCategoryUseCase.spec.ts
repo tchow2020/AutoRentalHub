@@ -11,7 +11,7 @@ describe('Create Category', () => {
 		createCategoryUseCase = new CreateCategoryUseCase(categoriesRepositoryInMemory)
 	})
 
-	it('Shout be able to create a new category', async () => {
+	it('Shoud be able to create a new category', async () => {
 		const category = {
 			name: 'Category Test',
 			description: 'Category description Test',
@@ -27,7 +27,7 @@ describe('Create Category', () => {
 		expect(categoryCreated).toHaveProperty('id')
 	})
 
-	it('Shout not able to create a new category with name exists', async () => {
+	it('Shoud not able to create a new category with name exists', async () => {
 		expect(async () => {
 			const category = {
 				name: 'Category Test',
