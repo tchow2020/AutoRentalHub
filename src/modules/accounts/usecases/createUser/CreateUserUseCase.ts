@@ -1,9 +1,9 @@
 import { inject, injectable } from "tsyringe";
 import { hash } from "bcryptjs"
 
-import type { IUsersRepository } from "../../repositories/IUsersRepository";
-import type { ICreateUserDTO } from "../../dtos/ICreateUserDTO";
-import { AppError } from "../../../../erros/AppError";
+import type { IUsersRepository } from "@modules/accounts/repositories/IUsersRepository";
+import type { ICreateUserDTO } from "@modules/accounts/dtos/ICreateUserDTO";
+import { AppError } from "@errors/AppError";
 
 
 @injectable()

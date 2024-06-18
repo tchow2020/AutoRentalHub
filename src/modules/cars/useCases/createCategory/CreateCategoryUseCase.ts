@@ -1,7 +1,7 @@
 import { inject, injectable } from "tsyringe"
 
-import type { ICategoriesRepository } from "../../repositories/ICategoriesRepository";
-import { AppError } from "../../../../erros/AppError";
+import type { ICategoriesRepository } from "@modules/cars/repositories/ICategoriesRepository";
+import { AppError } from "@errors/AppError";
 
 
 interface IRequest {

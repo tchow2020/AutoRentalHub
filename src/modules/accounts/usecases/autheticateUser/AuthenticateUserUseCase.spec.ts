@@ -1,8 +1,8 @@
-import { AppError } from '../../../../erros/AppError'
-import type { ICreateUserDTO } from '../../dtos/ICreateUserDTO'
-import { UsersRepositoryInMemory } from '../../repositories/implementations/In-memory/UsersRepositoryInMemory'
-import { CreateUserUseCase } from '../createUser/CreateUserUseCase'
-import { AuthenticateUserUseCase } from './AuthenticateUserUseCase'
+import { AppError } from '@errors/AppError'
+import type { ICreateUserDTO } from '@modules/accounts/dtos/ICreateUserDTO'
+import { UsersRepositoryInMemory } from '@modules/accounts/repositories/implementations/In-memory/UsersRepositoryInMemory'
+import { CreateUserUseCase } from '@modules/accounts/useCases/createUser/CreateUserUseCase'
+import { AuthenticateUserUseCase } from '@modules/accounts/useCases/autheticateUser/AuthenticateUserUseCase'
 
 let authenticateUserUseCase: AuthenticateUserUseCase
 let usersRepositoryInMemory: UsersRepositoryInMemory

@@ -1,5 +1,5 @@
-import type { ICreateUserDTO } from '../dtos/ICreateUserDTO'
-import type { User } from '../entities/User'
+import type { ICreateUserDTO } from '@modules/accounts/dtos/ICreateUserDTO'
+import type { User } from '@modules/accounts/entities/User'
 
 interface IUsersRepository {
 	create(data: ICreateUserDTO): Promise<void>

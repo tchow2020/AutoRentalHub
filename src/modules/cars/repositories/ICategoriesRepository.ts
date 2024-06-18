@@ -1,4 +1,4 @@
-import type { Category } from '../entities/Category'
+import type { Category } from '@modules/cars/entities/Category'
 
 // DTO => Data transfer object
 interface ICreateCategoryDTO {

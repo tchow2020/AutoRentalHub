@@ -1,8 +1,8 @@
 import { inject, injectable } from "tsyringe"
 
-import { deletefile } from "../../../../utils/file"
+import { deletefile } from "@utils/file"
 
-import type { IUsersRepository } from "../../repositories/IUsersRepository"
+import type { IUsersRepository } from "@modules/accounts/repositories/IUsersRepository"
 
 interface IRequest {
 	user_id: string

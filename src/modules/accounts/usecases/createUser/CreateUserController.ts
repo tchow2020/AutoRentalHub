@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express'
 import { container } from 'tsyringe'
-import { CreateUserUseCase } from './CreateUserUseCase'
+import { CreateUserUseCase } from '@modules/accounts/useCases/createUser/CreateUserUseCase'
 
 class CreateUserController {
 	async handle(request: Request, response: Response): Promise<Response> {
@@ -11,7 +11,7 @@ class CreateUserController {
 			name,
 			email,
 			password,
-			driver_license
+			driver_license,
 		})
 
 		return response.status(201).send()

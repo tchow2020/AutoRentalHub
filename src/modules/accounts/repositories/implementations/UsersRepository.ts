@@ -1,8 +1,8 @@
 import { type Repository, getRepository } from 'typeorm'
 
-import type { ICreateUserDTO } from '../../dtos/ICreateUserDTO'
-import { User } from '../../entities/User'
-import type { IUsersRepository } from '../IUsersRepository'
+import type { ICreateUserDTO } from '@modules/accounts/dtos/ICreateUserDTO'
+import { User } from '@modules/accounts/entities/User'
+import type { IUsersRepository } from '@modules/accounts/repositories/IUsersRepository'
 
 class UsersRepository implements IUsersRepository {
 	private repository: Repository<User>

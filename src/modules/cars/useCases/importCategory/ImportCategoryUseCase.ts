@@ -1,6 +1,7 @@
 import { parse as csvParse } from "csv-parse";
+// biome-ignore lint/style/useNodejsImportProtocol: <explanation>
 import fs from "fs";
-import { ICategoriesRepository } from "../../repositories/ICategoriesRepository";
+import type { ICategoriesRepository } from "@modules/cars/repositories/ICategoriesRepository";
 import { inject, injectable } from "tsyringe";
 
 interface IImportCategory {
