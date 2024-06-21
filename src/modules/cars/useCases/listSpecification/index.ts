@@ -1,4 +1,4 @@
-import { SpecificationsRepository } from '@modules/cars/repositories/implementations/SpecificationsRepository'
+import { SpecificationsRepository } from '@modules/cars/infra/typeorm/repositories/SpecificationsRepository'
 import { ListSpecificationsUseCase } from '@modules/cars/useCases/listSpecification/ListSpecificationUseCase'
 import { ListSpecificationsController } from '@modules/cars/useCases/listSpecification/ListSpecificationController'
 

@@ -2,10 +2,10 @@ import { Router } from 'express'
 
 import multer from 'multer'
 
-import uploadconfig from '../config/upload'
+import uploadconfig from '../../../../config/upload'
 
 import { CreateUserController } from '@modules/accounts/useCases/createUser/CreateUserController'
-import { ensureAuthenticated } from '../middlewares/ensureAuthenticated'
+import { ensureAuthenticated } from '@shared/infra/http/middlewares/ensureAuthenticated'
 import { UpdateUserAvatarController } from '@modules/accounts/useCases/updateUserAvatar/UpdateUserAvatarController'
 
 const usersRouters = Router()

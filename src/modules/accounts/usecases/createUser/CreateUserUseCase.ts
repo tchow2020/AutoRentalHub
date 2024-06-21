@@ -3,7 +3,7 @@ import { hash } from "bcryptjs"
 
 import type { IUsersRepository } from "@modules/accounts/repositories/IUsersRepository";
 import type { ICreateUserDTO } from "@modules/accounts/dtos/ICreateUserDTO";
-import { AppError } from "@errors/AppError";
+import { AppError } from '@shared/errors/AppError';
 
 
 @injectable()

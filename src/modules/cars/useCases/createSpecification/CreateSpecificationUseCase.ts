@@ -1,6 +1,6 @@
 import { inject, injectable } from "tsyringe";
 import type { ISpecificationsRepository } from "@modules/cars/repositories/ISpecificationsRepository";
-import { AppError } from "@errors/AppError";
+import { AppError } from '@shared/errors/AppError';
 
 
 interface IRequest {

@@ -21,9 +21,6 @@
       "@utils/*": [
         "utils/*"
       ],
-      "@routes/*": [
-        "routes/*"
-      ]
     },
     "resolveJsonModule": true,
     "outDir": "./dist",

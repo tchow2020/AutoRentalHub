@@ -1,17 +1,19 @@
 import 'reflect-metadata'
 import express, { type Request, type Response, type NextFunction } from 'express'
+import '@shared/infra/typeorm'
+
 import 'express-async-errors'
 
-import { categoriesRoutes } from '@routes/categories.routes'
-import { specificationsRoutes } from '@routes/specification.routes'
-import { usersRouters } from '@routes/users.routes'
+import { categoriesRoutes } from '@shared/infra/http/routes/categories.routes'
+import { specificationsRoutes } from '@shared/infra/http/routes/specification.routes'
+import { usersRouters } from '@shared/infra/http/routes/users.routes'
 
 import swaggerUi from 'swagger-ui-express'
-import swaggerFile from '../swagger.json'
+import swaggerFile from '../../../../swagger.json'
 
-import '../shared/container'
-import { authenticateRoutes } from '@routes/authenticate.routes'
-import { AppError } from '@errors/AppError'
+import '@shared/container'
+import { authenticateRoutes } from '@shared/infra/http/routes/authenticate.routes'
+import { AppError } from '@shared/errors/AppError'
 
 const app = express()
 

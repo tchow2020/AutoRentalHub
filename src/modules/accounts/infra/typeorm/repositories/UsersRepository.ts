@@ -1,7 +1,7 @@
 import { type Repository, getRepository } from 'typeorm'
 
 import type { ICreateUserDTO } from '@modules/accounts/dtos/ICreateUserDTO'
-import { User } from '@modules/accounts/entities/User'
+import { User } from '@modules/accounts/infra/typeorm/entities/User'
 import type { IUsersRepository } from '@modules/accounts/repositories/IUsersRepository'
 
 class UsersRepository implements IUsersRepository {
