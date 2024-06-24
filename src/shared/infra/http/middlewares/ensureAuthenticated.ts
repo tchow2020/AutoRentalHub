@@ -32,6 +32,6 @@ export async function ensureAuthenticated(request: Request, response: Response, 
 
 		next()
 	} catch {
-		throw new AppError('Inavlid token!', 401)
+		throw new AppError('Invalid token!', 401)
 	}
 }
