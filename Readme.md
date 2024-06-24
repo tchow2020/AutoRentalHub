@@ -40,7 +40,7 @@ Deve ser possível cadastrar a imagem do carro.
 Deve ser possível lista todos os carros.
 
 **RNF -**
-Utilizaar o multer para upload dos arquivos.
+Utilizar o multer para upload dos arquivos.
 
 **RN -**
 O usuário deve poder cadastrar mais de uma imagem para o mesmo carro.

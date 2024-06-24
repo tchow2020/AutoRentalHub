@@ -1,4 +1,4 @@
-import type { Specification } from '@modules/cars/entities/Specification'
+import type { Specification } from '@modules/cars/infra/typeorm/entities/Specification'
 
 interface ICreateSpecificationDTO {
 	name: string
