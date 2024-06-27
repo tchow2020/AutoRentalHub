@@ -1,7 +1,6 @@
 import type { ICreateCarDTO } from '@modules/cars/dtos/ICreateCarDTO'
 import type { ICarsRepository } from '../ICarsRepository'
 import { Car } from '@modules/cars/infra/typeorm/entities/Car'
-import { Category } from '@modules/cars/infra/typeorm/entities/Category'
 
 class CarsRepositoryInMemory implements ICarsRepository {
 	cars: Car[] = []
@@ -14,7 +13,7 @@ class CarsRepositoryInMemory implements ICarsRepository {
 		fine_amount,
 		brand,
 		category_id,
-	}: ICreateCarDTO): Promise<void> {
+	}: ICreateCarDTO): Promise<Car> {
 		const cars = new Car()
 
 		Object.assign(cars, {
@@ -27,6 +26,12 @@ class CarsRepositoryInMemory implements ICarsRepository {
 			category_id,
 		})
 		this.cars.push(cars)
+
+		return cars
+	}
+
+	async findByLicensePlate(license_plate: string): Promise<Car> {
+		return this.cars.find((car) => car.license_plate === license_plate)
 	}
 }
 
